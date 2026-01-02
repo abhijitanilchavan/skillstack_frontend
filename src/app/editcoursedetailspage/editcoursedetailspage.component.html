@@ -1,0 +1,46 @@
+<!-- <p>editcoursedetailspage works!</p>
+<form [formGroup]="fg" (ngSubmit)="onupdate()">
+    id:-<input type="number" formControlName="id"><br><br>
+    name:-<input type="text" formControlName="name"><br><br>
+    content:-<input type="text" formControlName="content"><br><br>
+    fees:-<input type="number" formControlName="fees"><br><br>
+    <input type="submit" value="update">
+</form> -->
+
+
+
+<div class="edit-page">
+  <div class="edit-card">
+    <h2>Edit Course Details</h2>
+    <p class="subtitle">Update course information carefully</p>
+
+    <form [formGroup]="fg" (ngSubmit)="onupdate()">
+
+      <div class="form-group">
+        <label>Course ID</label>
+        <input type="number" formControlName="id" readonly />
+      </div>
+
+      <div class="form-group">
+        <label>Course Name</label>
+        <input type="text" formControlName="name" placeholder="Enter course name" />
+      </div>
+
+      <div class="form-group">
+        <label>Course Content</label>
+        <textarea formControlName="content" rows="3"
+          placeholder="Enter course content"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Course Fees</label>
+        <input type="number" formControlName="fees" placeholder="Enter fees" />
+      </div>
+
+      <button type="submit" class="btn-update">
+        Update Course
+      </button>
+
+    </form>
+  </div>
+</div>

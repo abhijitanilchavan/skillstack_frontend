@@ -1,0 +1,41 @@
+<div class="page-container">
+
+  <form [formGroup]="editpages" (ngSubmit)="editpage()" class="form-card">
+
+    <h2>Update Student</h2>
+
+    <div class="form-field">
+      <label>ID</label>
+      <input type="number" formControlName="id" readonly />
+    </div>
+
+    <div class="form-field">
+      <label>Name</label>
+      <input type="text" formControlName="name" />
+    </div>
+
+    <div class="form-field">
+      <label>Number</label>
+      <input type="number" formControlName="number" />
+    </div>
+
+    <div class="form-field">
+      <label>Marks</label>
+      <input type="number" formControlName="marks" />
+    </div>
+
+    <div class="form-field">
+      <label>Username</label>
+      <input type="text" formControlName="username" />
+    </div>
+
+    <div class="form-field">
+      <label>Password</label>
+      <input type="password" formControlName="password" />
+    </div>
+
+    <button type="submit">Update</button>
+
+  </form>
+
+</div>

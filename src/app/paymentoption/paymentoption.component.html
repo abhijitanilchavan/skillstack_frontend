@@ -1,0 +1,38 @@
+<!-- <p>paymentoption works!</p>
+<form [formGroup]="fg"  (ngSubmit)="onpayment()">
+    entry:-<input type="number" formControlName="entry"><br><br>
+    Student:-<input type="text" formControlName="studentName"><br><br>
+    Course:-<input type="text" formControlName="courseName"><br><br>
+    Fee:-<input type="text" formControlName="fees"><br><br>
+    <input type="submit" value="payment">
+</form> -->
+
+
+
+<div class="payment-container">
+  <h2>Course Payment</h2>
+
+  <form [formGroup]="fg" (ngSubmit)="onpayment()">
+    <div class="form-group">
+      <label>Entry No</label>
+      <input type="number" formControlName="entry">
+    </div>
+
+    <div class="form-group">
+      <label>Student Name</label>
+      <input type="text" formControlName="studentName">
+    </div>
+
+    <div class="form-group">
+      <label>Course Name</label>
+      <input type="text" formControlName="courseName">
+    </div>
+
+    <div class="form-group">
+      <label>Fee Amount</label>
+      <input type="text" formControlName="fees">
+    </div>
+
+    <button type="submit" class="pay-btn">Pay Now</button>
+  </form>
+</div>

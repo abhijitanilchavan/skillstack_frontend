@@ -1,0 +1,160 @@
+<!-- <table>
+  <tr>
+    <th>id</th>
+    <th>name</th>
+    <th>number</th>
+    <th>marks</th>
+    <th>username</th>
+  </tr>
+  <tr>
+    <td>{{ st.id }}</td>
+    <td>{{ st.name }}</td>
+    <td>{{ st.number }}</td>
+    <td>{{ st.marks }}</td>
+    <td>{{ st.username }}</td>
+    <td>  <button (click)="onupdate(st.id)">Update Profile</button>
+  </tr>
+</table> -->
+
+
+
+
+<!-- <table>
+  <tr>
+    <th>id</th>
+    <th>name</th>
+    <th>content</th>
+    <th>fees</th>
+  </tr>
+  <tr *ngFor="let a of cours">
+    <td>{{a.id}}</td>
+     <td>{{a.name}}</td>
+      <td>{{a.content}}</td>
+       <td>{{a.fees}}</td>
+       <td>
+  <button
+    *ngIf="st"
+    (click)="onpurchase(a.id, st.id)">
+    purchase
+  </button>
+</td>
+
+  </tr>
+</table> -->
+
+
+
+
+ <!-- <a> <button (click)="oncourses(st.name)">Your Course</button> </a>
+
+
+<table *ngIf="show">
+<tr>
+<th>id</th>
+<th>Studentname</th>
+<th>coursename</th>
+<th>fees</th>
+</tr>
+<tr *ngFor="let cor of student">
+<td>{{cor.entry}}</td>
+<td>{{cor.studentName}}</td>
+<td>{{cor.courseName}}</td>
+<td>{{cor.fees}}</td>
+</tr>
+ </table> -->
+
+<div class="dashboard-container">
+
+  <!-- Sidebar / Profile -->
+  <aside class="profile-section" *ngIf="st">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="avatar">{{ st.name[0] }}</div>
+        <div>
+          <h3>{{ st.name }}</h3>
+          <p class="username">@{{ st.username }}</p>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail">
+          <span>ID</span>
+          <strong>{{ st.id }}</strong>
+        </div>
+
+        <div class="detail">
+          <span>Mobile</span>
+          <strong>{{ st.number }}</strong>
+        </div>
+
+        <div class="detail">
+          <span>Marks</span>
+          <strong>{{ st.marks }}</strong>
+        </div>
+      </div>
+
+      <button class="btn-primary" (click)="onupdate(st.id)">
+        Edit Profile
+      </button>
+
+      <button class="btn-outline" (click)="oncourses(st.name)">
+        View My Courses
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content-section">
+
+    <!-- Purchased Courses -->
+    <section class="table-section" *ngIf="show">
+      <h2 class="section-title">My Purchased Courses</h2>
+
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Fees</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let cor of student">
+            <td>{{ cor.entry }}</td>
+            <td>{{ cor.studentName }}</td>
+            <td>{{ cor.courseName }}</td>
+            <td>₹ {{ cor.fees }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Available Courses -->
+    <section class="courses-section">
+      <h2 class="section-title center">Available Courses</h2>
+
+      <div class="courses-grid">
+        <div class="course-card" *ngFor="let a of cours">
+          <span class="course-tag">#{{ a.id }}</span>
+
+          <h4>{{ a.name }}</h4>
+
+          <p>{{ a.content }}</p>
+
+          <div class="course-footer">
+            <span class="price">₹ {{ a.fees }}</span>
+            <button
+              class="btn-secondary"
+              *ngIf="st"
+              (click)="onpurchase(a.id, st.id)">
+              Buy Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

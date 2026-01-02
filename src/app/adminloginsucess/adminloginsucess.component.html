@@ -1,0 +1,75 @@
+<!-- <table>
+  <tr>
+    <th>id</th>
+    <th>name</th>
+    <th>number</th>
+    <th>marks</th>
+    <th>username</th>
+  </tr>
+  <tr *ngFor="let st of at">
+    <td>{{ st.id }}</td>
+    <td>{{ st.name }}</td>
+    <td>{{ st.number }}</td>
+    <td>{{ st.marks }}</td>
+    <td>{{ st.username }}</td>
+    <td><button (click)="ondelete(st.id)">Delete</button></td>
+  </tr>
+</table>
+
+
+
+<a routerLink="/courses">Add Course</a>
+
+<router-outlet></router-outlet>
+
+
+ -->
+<div class="page-container">
+
+  <div class="page-header">
+    <h2>Student Management</h2>
+
+    <div class="header-actions">
+      <a routerLink="/courses" class="btn-primary">+ Add Course</a>
+      <a routerLink="/view-courses" class="btn-primary">View Courses</a>
+      <a routerLink="/view-purchased-courses" class="btn-primary">
+        View Purchased Courses
+      </a>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Number</th>
+          <th>Marks</th>
+          <th>Username</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let st of at">
+          <td>{{ st.id }}</td>
+          <td>{{ st.name }}</td>
+          <td>{{ st.number }}</td>
+          <td>
+            <span class="badge">{{ st.marks }}</span>
+          </td>
+          <td>{{ st.username }}</td>
+          <td>
+            <button class="btn-danger" (click)="ondelete(st.id)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <router-outlet></router-outlet>
+
+</div>

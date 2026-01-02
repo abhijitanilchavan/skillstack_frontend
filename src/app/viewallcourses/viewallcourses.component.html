@@ -1,0 +1,52 @@
+<p>viewallcourses works!</p>
+
+<!-- <table>
+    <tr>
+        <th>id</th>
+        <th>name</th>
+        <th>content</th>
+        <th>fees</th>
+        <th>Actions</th>
+    </tr>
+    <tr *ngFor="let c of courses">
+        <td>{{c.id}}</td>
+         <td>{{c.name}}</td>
+          <td>{{c.content}}</td>
+           <td>{{c.fees}}</td>
+           <td><button>Edit course Details</button></td>
+           <td><button>Delete Course</button></td>
+            <td><button>view student course</button></td>
+
+    </tr>
+</table> -->
+
+
+
+<div class="admin-page">
+  <div class="page-header">
+    <h2>Course Management</h2>
+    <p>Manage courses, pricing, and enrolled students</p>
+  </div>
+
+  <div class="course-grid">
+    <div class="course-card" *ngFor="let c of courses">
+      
+      <div class="card-top">
+        <span class="course-id">ID: {{ c.id }}</span>
+        <span class="course-fee">₹{{ c.fees }}</span>
+      </div>
+
+      <div class="card-body">
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.content }}</p>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn edit" (click)="onedit(c.id)">Edit</button>
+        <button class="btn delete" (click)="ondelete(c.id)">Delete</button>
+        <button class="btn view">Students</button>
+      </div>
+
+    </div>
+  </div>
+</div>

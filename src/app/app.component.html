@@ -1,0 +1,30 @@
+<!-- <a routerLink="/register">register</a><br><br>
+<a routerLink="/studentlogin">Login</a><br><br>
+<a routerLink="/adminlogin">adminLogin</a><br><br>
+
+<router-outlet></router-outlet> -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+     SkillStack
+    </div>
+
+    <ul class="nav-links">
+      <li>
+        <a routerLink="/" routerLinkActive="active">Home</a>
+      </li>
+      <li>
+        <a routerLink="/register" routerLinkActive="active">Register</a>
+      </li>
+      <li>
+        <a routerLink="/studentlogin" routerLinkActive="active">Student Login</a>
+      </li>
+      <li>
+        <a routerLink="/adminlogin" routerLinkActive="active">Admin Login</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+

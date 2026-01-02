@@ -1,0 +1,52 @@
+<!-- <form [formGroup]="registerform" (ngSubmit)="register()">
+    id:<input type="number" formControlName="id"><br><br>
+     name:<input type="text" formControlName="name"><br><br>
+      number:<input type="number" formControlName="number"><br><br>
+       marks:<input type="number" formControlName="marks"><br><br>
+        username:<input type="text" formControlName="username"><br><br>
+         password:<input type="text" formControlName="password"><br><br>
+          <input type="submit" value="register">
+</form> -->
+
+
+<div class="form-wrapper">
+  <form [formGroup]="registerform" (ngSubmit)="register()" class="register-form">
+
+    <h2>Student Registration</h2>
+
+    <div class="form-group">
+      <label>ID</label>
+      <input type="number" formControlName="id" required />
+    </div>
+
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" formControlName="name" required/>
+    </div>
+
+    <div class="form-group">
+      <label>Number</label>
+      <input type="number" formControlName="number" required/>
+    </div>
+
+    <div class="form-group">
+      <label>Marks</label>
+      <input type="number" formControlName="marks" />
+    </div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" formControlName="username" required/>
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" formControlName="password" required />
+    </div>
+
+    <button type="submit" [disabled]="registerform.invalid">
+      Register
+    </button>
+
+  </form>
+</div>
